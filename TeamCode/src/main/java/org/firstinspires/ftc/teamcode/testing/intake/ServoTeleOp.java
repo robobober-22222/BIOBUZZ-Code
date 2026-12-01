@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "TeleOp Max Servo")
-public class ServoTeleop extends LinearOpMode {
+@TeleOp(name = "Servo TeleOp")
+public class ServoTeleOp extends LinearOpMode {
 
     Servo IntakeServo;
     double position = 0;
@@ -20,7 +20,7 @@ public class ServoTeleop extends LinearOpMode {
         IntakeServo.setPosition(0);
         waitForStart();
         while (opModeIsActive()) {
-            if (gamepad1.aWasPressed()){
+            if (gamepad1.aWasPressed()) {
                 position -= 0.05;
             } else if (gamepad1.bWasPressed()) {
                 position += 0.05;
