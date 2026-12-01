@@ -16,8 +16,15 @@ public class TeleOpIntake extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()){
-            double intakeRotate = -gamepad1.left_stick_y;
-            robot.intakeStart(intakeRotate);
+            // ====== INTAKE ROTATION ======
+            robot.intakeStart(-gamepad1.left_stick_y);
+
+            // ====== POLLEN RETRIEVAL ======
+            if (gamepad1.dpad_up) {
+                robot.setPollenRetrieval(false); // pollen retrieval up
+            } if (gamepad1.dpad_down) {
+                robot.setPollenRetrieval(true); // pollen retrieval down
+            }
         }
     }
 }
