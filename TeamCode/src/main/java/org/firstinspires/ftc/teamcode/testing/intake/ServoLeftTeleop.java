@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "TeleOp Left Max Servo")
 public class ServoLeftTeleop extends LinearOpMode {
 
+
     Servo IntakeServoLeft;
     double position = 0;
 // 0.525 servo down
