@@ -7,26 +7,43 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "TeleOp Pollen Retriever")
 public class PollenRetriever extends LinearOpMode {
 
-    Servo IntakeServo;
-    double position = 0;
-// 0.525 servo down
+    Servo IntakeServoLeft;
+    Servo IntakeServoRight;
+    double positionLeft = 0;
+    double positionRight = 0;
+// 0.525 servo Left
+// ??? servo Right
 
     @Override
     public void runOpMode() {
-        IntakeServo = hardwareMap.get(Servo.class, "IntakeServo");
-        IntakeServo.scaleRange(-1,1);
-        IntakeServo.setPosition(0);
+        IntakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
+        IntakeServoRight = hardwareMap.get(Servo.class,"IntakeServoRight");
+
+        IntakeServoLeft.scaleRange(-1,1);
+        IntakeServoLeft.setPosition(0);
+
+        IntakeServoRight.scaleRange(-1,1);
+        IntakeServoRight.setPosition(0);
         waitForStart();
+
         while (opModeIsActive()) {
             if (gamepad1.aWasPressed()){
-                position = 0;
+                positionLeft = 0;
+                positionRight = 0;
             } else if (gamepad1.bWasPressed()) {
-                position = 0.525;
+                positionLeft = 0.525;
+      //          positionRight =
             }
-            IntakeServo.setPosition(position);
-            telemetry.addData("Servo",IntakeServo.getPosition());
+            IntakeServoLeft.setPosition(positionLeft);
+    //        IntakeServoRight.setPosition(positionRight);
+
+            telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
+            telemetry.addData("ServoRight",IntakeServoRight.getPosition());
             telemetry.update();
+
             sleep(100);
         }
+        // IntakeServoLeft.setPosition(0); if works correctly.
+        // IntakeServoRight.setPosition(0);
     }
 }
