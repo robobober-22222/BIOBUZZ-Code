@@ -9,7 +9,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class ServoRightTeleop extends LinearOpMode {
 
     Servo IntakeServoRight;
-
     double position = 0;
 // 0.525 servo down
 
