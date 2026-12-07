@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.testing.PedroTesting;
+package org.firstinspires.ftc.teamcode.testing.pedroTesting;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;

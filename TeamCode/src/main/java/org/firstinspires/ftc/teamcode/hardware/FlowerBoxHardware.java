@@ -24,7 +24,7 @@ public class FlowerBoxHardware {
         flowerBox = opMode.hardwareMap.get(DcMotor.class, "flowerBox");
         flowerBoxTip = opMode.hardwareMap.get(Servo.class, "flowerBoxTip");
         touchSensorFlowerBox = opMode.hardwareMap.get(TouchSensor.class, "touchSensorFlowerBox");
-        flowerBoxTip.scaleRange(0,1); // Limits
+        flowerBoxTip.scaleRange(0, 1); // Limits
         flowerBoxTip.getPosition();
 
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
@@ -37,11 +37,12 @@ public class FlowerBoxHardware {
     // ====== Move Slider to Position ======
     public void slide(double position, double sliderPower){
         //TODO: add max position
-        sliderPower = Math.abs(sliderPower);
-        if (!opMode.opModeIsActive()){
+        sliderPower = Math.abs(sliderPower); // sliderPower is a magnitude, not a direction. This protects against value errors leading to potential hardware damage.
+        if (!opMode.opModeIsActive()){ // exit the method if opMode is inactive
             return;
         }
-        if (position <= 0 ) {
+        // protection against negative position numbers
+        if (position <= 0) {
             setSlidePower(-sliderPower);
             while (opMode.opModeIsActive() && !(touchSensorFlowerBox.isPressed())){
                 showSlideTelemetry();
@@ -64,11 +65,12 @@ public class FlowerBoxHardware {
     }
 
     // ====== Turn Servo to Position ======
-    public void servoTurn(double position){
-        // servo turns
+    public void servoTurn(double position) {
         flowerBoxTip.setPosition(position);
         opMode.sleep(500);
     }
+
+    // ====== Stop Slider ======
     public void stopFlower() {
         setSlidePower(0);
     }
