@@ -1,12 +1,23 @@
 package org.firstinspires.ftc.teamcode.hardware;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class IntakeHardware {
     private DcMotor intake;
-    //private Servo pollenRetrieval;
+
+    Servo IntakeServoLeft;
+    Servo IntakeServoRight;
+    double positionLeft = 0;
+    double positionRight = 0;
+
+    Servo SeperatorServo;
+
+    double positionSeparator = 0;
     private LinearOpMode opMode; // This lets us use OpMode features like sleep.
     public IntakeHardware(LinearOpMode opMode) {
         this.opMode = opMode;
@@ -14,10 +25,20 @@ public class IntakeHardware {
 
     public void intakeInitialize() {
         intake = opMode.hardwareMap.get(DcMotor.class, "Intake");
-        // TODO: pollenRetireval are you sure about the name ?
-        //pollenRetrieval = opMode.hardwareMap.get(Servo.class, "pollenRetireval");
 
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        IntakeServoLeft = opMode.hardwareMap.get(Servo.class, "IntakeServoLeft");
+        IntakeServoRight = opMode.hardwareMap.get(Servo.class,"IntakeServoRight");
+
+        SeperatorServo = opMode.hardwareMap.get(Servo.class,"SeparatorServo");
+
+        IntakeServoLeft.scaleRange(-1,1);
+        IntakeServoLeft.setPosition(0);
+
+        IntakeServoRight.scaleRange(-1,1);
+        IntakeServoRight.setPosition(0);
+
+        SeperatorServo.scaleRange(-1,1);
+        SeperatorServo.setPosition(0);
     }
     // ====== INTAKE START/STOP ======
     public void intakeStart(double power) {
@@ -27,12 +48,35 @@ public class IntakeHardware {
         intake.setPower(0);
     }
 
+
+
     // ====== POLLEN RETRIEVAL ======
-    public void setPollenRetrieval(boolean position) { // true for down, false for up
-        if (position) {
-            //pollenRetrieval.setPosition(0); // Change to down position
-        } else { // Has if statement in case argument was entered incorrectly
-            //pollenRetrieval.setPosition(1); // Change to up position
+    public void startPollenRetrieval() {
+
+        if (gamepad1.aWasPressed()){
+            positionLeft = 0;
+            positionRight = 0;
+        } else if (gamepad1.bWasPressed()) {
+            positionLeft = 0.525;
+            positionRight = 0.525;
+        }
+        IntakeServoLeft.setPosition(positionLeft);
+        IntakeServoRight.setPosition(positionRight);
+        telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
+        telemetry.addData("ServoRight",IntakeServoRight.getPosition());
+        telemetry.update();
+
+        }
+        public void startServoSeperator() {
+            if (gamepad1.yWasPressed()){
+                positionSeparator = 0;
+            } else if (gamepad1.xWasPressed()) {
+                positionSeparator = 0.525;
+            }
+
+            SeperatorServo.setPosition(positionSeparator);
+            telemetry.addData("Seperator",SeperatorServo.getPosition());
+            telemetry.update();
         }
     }
-}
+
