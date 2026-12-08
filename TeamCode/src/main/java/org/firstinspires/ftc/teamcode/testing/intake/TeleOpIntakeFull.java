@@ -14,10 +14,20 @@ public class TeleOpIntakeFull extends LinearOpMode {
         robot.intakeInitialize();
         waitForStart();
         while(opModeIsActive()){
-            robot.startServoSeperator();
-            robot.startPollenRetrieval();
+            if(gamepad1.a){
+                robot.upPollenRetriveal();
+            }
+            else if(gamepad1.b){
+                robot.downPollenRetriveial();
+            }
+            else if(gamepad1.y){
+                robot.closeServoSeperator();
+            }
+            else if(gamepad1.x){
+                robot.openServoSeperator();
+            }
             double intakeRotate = -gamepad1.left_stick_y;
-            robot.intakeStart(0.6);
+            robot.intakeStart(intakeRotate);
         }
     }
 }

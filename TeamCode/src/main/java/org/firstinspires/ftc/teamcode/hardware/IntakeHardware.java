@@ -51,32 +51,40 @@ public class IntakeHardware {
 
 
     // ====== POLLEN RETRIEVAL ======
-    public void startPollenRetrieval() {
+    public void upPollenRetriveal() {
+        positionLeft = 0;
+        positionRight = 0;
+        telemetry.addData("ServoLeft", IntakeServoLeft.getPosition());
+        telemetry.addData("ServoRight", IntakeServoRight.getPosition());
+        telemetry.update();
 
-        if (gamepad1.a){
-            positionLeft = 0;
-            positionRight = 0;
-        } else if (gamepad1.b) {
-            positionLeft = 0.525;
-            positionRight = 0.525;
-        }
+        IntakeServoLeft.setPosition(positionLeft);
+        IntakeServoRight.setPosition(positionRight);
+    }
+    public void downPollenRetriveial(){
+        positionLeft = 0;
+        positionRight= 0;
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
         telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
         telemetry.addData("ServoRight",IntakeServoRight.getPosition());
         telemetry.update();
 
-        }
-        public void startServoSeperator() {
-            if (gamepad1.y){
-                positionSeparator = 0;
-            } else if (gamepad1.x) {
-                positionSeparator = 0.525;
-            }
+    }
 
+        public void closeServoSeperator() {
+            positionSeparator = 0.525;
+            SeperatorServo.setPosition(positionSeparator);
+            telemetry.addData("Seperator", SeperatorServo.getPosition());
+            telemetry.update();
+        }
+        public void openServoSeperator() {
+            positionSeparator = 0;
             SeperatorServo.setPosition(positionSeparator);
             telemetry.addData("Seperator",SeperatorServo.getPosition());
             telemetry.update();
+            }
+
         }
-    }
+
 

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.testing.intake;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name = "TeleOp Pollen Retriever")
@@ -19,6 +20,9 @@ public class PollenRetriever extends LinearOpMode {
         IntakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
         IntakeServoRight = hardwareMap.get(Servo.class,"IntakeServoRight");
 
+        IntakeServoRight.setDirection(Servo.Direction.REVERSE);
+
+
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
 
@@ -32,10 +36,10 @@ public class PollenRetriever extends LinearOpMode {
                 positionRight = 0;
             } else if (gamepad1.bWasPressed()) {
                 positionLeft = 0.525;
-      //          positionRight =
+                positionRight = 0.525;
             }
             IntakeServoLeft.setPosition(positionLeft);
-    //        IntakeServoRight.setPosition(positionRight);
+            IntakeServoRight.setPosition(positionRight);
 
             telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
             telemetry.addData("ServoRight",IntakeServoRight.getPosition());
