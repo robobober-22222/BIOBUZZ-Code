@@ -29,7 +29,7 @@ public class IntakeHardware {
         IntakeServoLeft = opMode.hardwareMap.get(Servo.class, "IntakeServoLeft");
         IntakeServoRight = opMode.hardwareMap.get(Servo.class,"IntakeServoRight");
 
-        SeperatorServo = opMode.hardwareMap.get(Servo.class,"SeparatorServo");
+        SeperatorServo = opMode.hardwareMap.get(Servo.class,"SeperatorServo");
 
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
@@ -53,10 +53,10 @@ public class IntakeHardware {
     // ====== POLLEN RETRIEVAL ======
     public void startPollenRetrieval() {
 
-        if (gamepad1.aWasPressed()){
+        if (gamepad1.a){
             positionLeft = 0;
             positionRight = 0;
-        } else if (gamepad1.bWasPressed()) {
+        } else if (gamepad1.b) {
             positionLeft = 0.525;
             positionRight = 0.525;
         }
@@ -68,9 +68,9 @@ public class IntakeHardware {
 
         }
         public void startServoSeperator() {
-            if (gamepad1.yWasPressed()){
+            if (gamepad1.y){
                 positionSeparator = 0;
-            } else if (gamepad1.xWasPressed()) {
+            } else if (gamepad1.x) {
                 positionSeparator = 0.525;
             }
 
