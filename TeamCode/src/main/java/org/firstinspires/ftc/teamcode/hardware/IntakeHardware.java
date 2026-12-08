@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class IntakeHardware {
     private DcMotor intake;
 
+
     Servo IntakeServoLeft;
     Servo IntakeServoRight;
     double positionLeft = 0;
