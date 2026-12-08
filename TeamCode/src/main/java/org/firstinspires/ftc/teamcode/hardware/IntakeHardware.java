@@ -31,6 +31,8 @@ public class IntakeHardware {
 
         SeperatorServo = opMode.hardwareMap.get(Servo.class,"SeperatorServo");
 
+        IntakeServoRight.setDirection(Servo.Direction.REVERSE);
+
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
 
