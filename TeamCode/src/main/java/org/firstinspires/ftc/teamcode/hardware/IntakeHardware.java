@@ -64,8 +64,8 @@ public class IntakeHardware {
         IntakeServoRight.setPosition(positionRight);
     }
     public void downPollenRetriveial(){
-        positionLeft = 0;
-        positionRight= 0;
+        positionLeft = 0.525;
+        positionRight= 0.525;
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
         telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
