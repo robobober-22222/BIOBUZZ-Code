@@ -57,9 +57,9 @@ public class IntakeHardware {
     public void upPollenRetriveal() {
         positionLeft = 0;
         positionRight = 0;
-        telemetry.addData("ServoLeft", IntakeServoLeft.getPosition());
-        telemetry.addData("ServoRight", IntakeServoRight.getPosition());
-        telemetry.update();
+        opMode.telemetry.addData("ServoLeft", IntakeServoLeft.getPosition());
+        opMode.telemetry.addData("ServoRight", IntakeServoRight.getPosition());
+        opMode.telemetry.update();
 
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
@@ -69,23 +69,23 @@ public class IntakeHardware {
         positionRight= 0.525;
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
-        telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
-        telemetry.addData("ServoRight",IntakeServoRight.getPosition());
-        telemetry.update();
+        opMode.telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
+        opMode.telemetry.addData("ServoRight",IntakeServoRight.getPosition());
+        opMode.telemetry.update();
 
     }
 
         public void closeServoSeperator() {
             positionSeparator = 0.525;
             SeperatorServo.setPosition(positionSeparator);
-            telemetry.addData("Seperator", SeperatorServo.getPosition());
-            telemetry.update();
+            opMode.telemetry.addData("Seperator", SeperatorServo.getPosition());
+            opMode.telemetry.update();
         }
         public void openServoSeperator() {
             positionSeparator = 0;
             SeperatorServo.setPosition(positionSeparator);
-            telemetry.addData("Seperator",SeperatorServo.getPosition());
-            telemetry.update();
+            opMode.telemetry.addData("Seperator",SeperatorServo.getPosition());
+            opMode.telemetry.update();
             }
 
         }

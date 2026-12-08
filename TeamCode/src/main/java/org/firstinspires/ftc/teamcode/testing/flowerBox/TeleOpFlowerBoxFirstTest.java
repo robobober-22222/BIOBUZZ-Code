@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.testing.flowerBox;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.hardware.FlowerBoxHardware;
-
+// tip is opposite 1 is down
 @TeleOp(name = "TeleOp Flower Box First Test")
 public class TeleOpFlowerBoxFirstTest extends LinearOpMode {
     FlowerBoxHardware robot;
