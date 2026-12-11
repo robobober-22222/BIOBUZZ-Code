@@ -63,6 +63,15 @@ public class FlowerBoxHardware {
         }
         opMode.sleep(50);
     }
+    public void TeleSlide(double ticks, double Power){
+        resetFlower();
+        setSlidePower(Power);
+        while (opMode.opModeIsActive() && Math.abs(flowerBox.getCurrentPosition()) < Math.abs(ticks)){
+            showSlideTelemetry();
+            opMode.idle();
+        }
+        stopFlower();
+    }
 
     // ====== Turn Servo to Position ======
     public void servoTurn(double position) {

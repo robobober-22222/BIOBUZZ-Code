@@ -75,6 +75,13 @@ public class TeleOpOfficial extends LinearOpMode{
 
 
             }
+            if (gamepad1.x){
+                flowerBox.TeleSlide(2100,0.5);
+            }
+            if (gamepad1.y){
+                flowerBox.TeleSlide(2100,-0.5);
+
+            }
 
 
             // ------ Movement Calculations ------

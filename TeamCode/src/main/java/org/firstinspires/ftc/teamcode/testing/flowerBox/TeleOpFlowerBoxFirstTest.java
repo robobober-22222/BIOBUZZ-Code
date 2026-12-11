@@ -18,6 +18,7 @@ public class TeleOpFlowerBoxFirstTest extends LinearOpMode {
         while (opModeIsActive()) {
             if (gamepad1.yWasPressed()){
                 robot.resetFlower();
+
             }
             // ------ Servo Movement ------
             if (gamepad1.dpadDownWasPressed()) {
@@ -40,6 +41,7 @@ public class TeleOpFlowerBoxFirstTest extends LinearOpMode {
             double sliderPower = -gamepad1.left_stick_y;
             robot.setSlidePower(sliderPower);
             idle();
+            robot.flowerEncoder();
         }
         robot.stopFlower();
     }
