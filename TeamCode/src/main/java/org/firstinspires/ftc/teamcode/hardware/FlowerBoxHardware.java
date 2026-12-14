@@ -26,6 +26,7 @@ public class FlowerBoxHardware {
         touchSensorFlowerBox = opMode.hardwareMap.get(TouchSensor.class, "touchSensorFlowerBox");
         flowerBoxTip.scaleRange(-1, 1); // Limits
         flowerBoxTip.getPosition();
+        flowerBoxTip.setDirection(Servo.Direction.REVERSE);
 
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
         flowerBox.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
