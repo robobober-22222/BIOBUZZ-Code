@@ -26,6 +26,7 @@ public class FlowerBoxHardware {
         touchSensorFlowerBox = opMode.hardwareMap.get(TouchSensor.class, "touchSensorFlowerBox");
         flowerBoxTip.scaleRange(-1, 1); // Limits
         flowerBoxTip.getPosition();
+        flowerBoxTip.setDirection(Servo.Direction.REVERSE);
 
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
         flowerBox.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -62,6 +63,15 @@ public class FlowerBoxHardware {
             stopFlower();
         }
         opMode.sleep(50);
+    }
+    public void TeleSlide(double ticks, double Power){
+        resetFlower();
+        setSlidePower(Power);
+        while (opMode.opModeIsActive() && Math.abs(flowerBox.getCurrentPosition()) < Math.abs(ticks)){
+            showSlideTelemetry();
+            opMode.idle();
+        }
+        stopFlower();
     }
 
     // ====== Turn Servo to Position ======
