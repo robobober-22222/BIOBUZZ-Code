@@ -17,6 +17,7 @@ public class PedroPathingFunctions {
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Pose lastPose;
 
+
     public PedroPathingFunctions(HardwareMap hardwareMap, Pose startPose) {
         Scheduler.reset();
 
@@ -25,6 +26,12 @@ public class PedroPathingFunctions {
         follower.update();
 
         lastPose = startPose;
+    }
+    public Command TeleMove(double x, double y, double heading){
+        Pose currentPose = poseFactory.of(currentX(),currentY(),currentHeading());
+        Pose targetPose = poseFactory.of(x, y, heading);
+        Path path = line(currentPose,targetPose).linear(currentPose,targetPose);
+        return follow(follower, path);
     }
 
     public Command moveTo(double x, double y, double heading) {
@@ -82,6 +89,7 @@ public class PedroPathingFunctions {
         return follow(follower, path);
     }
 
+
     public void start(Command autoRoutine) {
         schedule(autoRoutine);
     }
@@ -89,4 +97,7 @@ public class PedroPathingFunctions {
     public Object getMode() {
         return follower.mode();
     }
+    public double currentX(){return follower.pose().x();}
+    public double currentY(){return follower.pose().x();}
+    public double currentHeading(){return follower.pose().heading();}
 }
