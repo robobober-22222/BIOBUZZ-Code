@@ -20,6 +20,7 @@ public class TeleOpOfficial extends LinearOpMode{
 
     @Override
     public void runOpMode(){
+
         robot = new DrivetrainHardware(this);
         robot.initialize();
         intake = new IntakeHardware(this);
@@ -34,9 +35,8 @@ public class TeleOpOfficial extends LinearOpMode{
 
         waitForStart();
 
-
         while (opModeIsActive()){
-            // ------ Gamepad Trackers ------
+            // ------ Gamepad Trackers ------ //
             double straightPower = gamepad1.left_stick_y * -1;
             double rotatePower = gamepad1.right_stick_x;
             double sidePower = gamepad1.right_trigger - gamepad1.left_trigger;
@@ -45,46 +45,38 @@ public class TeleOpOfficial extends LinearOpMode{
 
             if (gamepad2.a){
                 if (flowerServo){
-                    flowerBox.servoTurn(0.09);
-                    flowerServo = false;
+                    flowerBox.servoTurn(0.09); flowerServo = false;
                 }
                 else{
-                    flowerBox.servoTurn(0);
-                    flowerServo = true;
+                    flowerBox.servoTurn(0); flowerServo = true;
                 }
             }
+
             if (gamepad2.b){
                 if (intakeRetriever){
-                    intake.upPollenRetriveal();
-                    intakeRetriever = false;
-                }
-                else{
-                    intake.downPollenRetriveial();
-                    intakeRetriever = true;
+                    intake.upPollenRetriveal(); intakeRetriever = false;
+                } else {
+                    intake.downPollenRetriveial(); intakeRetriever = true;
                 }
             }
+
             if (gamepad2.x){
                 if (intakeSeparator){
-                    intake.openServoSeperator();
-                    intakeSeparator = false;
+                    intake.openServoSeperator(); intakeSeparator = false;
+                } else {
+                    intake.closeServoSeperator(); intakeSeparator = true;
                 }
-                else{
-                    intake.closeServoSeperator();
-                    intakeSeparator = true;
-                }
-
-
             }
+
             if (gamepad1.x){
-                flowerBox.TeleSlide(2100,0.5);
+                flowerBox.TeleSlide(2100,0.5); // shouldn't be pressed if robot slider isn't below
             }
+
             if (gamepad1.y){
-                flowerBox.TeleSlide(2100,-0.5);
-
+                flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
             }
 
-
-            // ------ Movement Calculations ------
+            // ------ Movement Calculations ------ //
             double leftFrontDrive = (straightPower + rotatePower + sidePower) * 0.6;
             double leftBackDrive = (straightPower + rotatePower - sidePower) * 0.6;
             double rightFrontDrive = (straightPower - rotatePower - sidePower) * 0.6;

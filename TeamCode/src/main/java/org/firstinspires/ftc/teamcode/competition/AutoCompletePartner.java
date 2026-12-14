@@ -16,7 +16,8 @@ public class AutoCompletePartner extends LinearOpMode{
         waitForStart();
         // driveRotate() cannot handle 180 degrees as an argument. Use 170 instead to account for friction.
         if (opModeIsActive()){
-            sleep(500); // shoot
+            // shoot
+            sleep(500);
             robot.driveStraight(10, 0.3);
             robot.driveRotate(-83, 0.3); // rotate to face the garden | Value needs tweaking
             robot.driveStraight(110, 0.5); // move to the garden

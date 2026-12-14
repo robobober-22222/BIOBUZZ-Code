@@ -25,7 +25,7 @@ public class FlowerBoxHardware {
         flowerBoxTip = opMode.hardwareMap.get(Servo.class, "flowerBoxTip");
         touchSensorFlowerBox = opMode.hardwareMap.get(TouchSensor.class, "touchSensorFlowerBox");
         flowerBoxTip.scaleRange(-1, 1); // Limits
-        flowerBoxTip.getPosition();
+
 
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
         flowerBox.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -114,7 +114,6 @@ public class FlowerBoxHardware {
     }
 
     public void getButton(){
-
         if (touchSensorFlowerBox.isPressed()){
             boolean pressed = true;
             opMode.telemetry.addData("Button pressed", pressed);

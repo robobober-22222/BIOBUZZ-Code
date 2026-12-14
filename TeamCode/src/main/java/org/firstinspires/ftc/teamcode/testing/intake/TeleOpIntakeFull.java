@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 @TeleOp(name = "TeleOp Intake Full")
 public class TeleOpIntakeFull extends LinearOpMode {
     IntakeHardware robot;
+
     @Override
     public void runOpMode(){
         robot = new IntakeHardware(this);

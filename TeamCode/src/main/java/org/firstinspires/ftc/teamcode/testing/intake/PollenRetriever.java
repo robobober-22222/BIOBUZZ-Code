@@ -22,7 +22,6 @@ public class PollenRetriever extends LinearOpMode {
 
         IntakeServoRight.setDirection(Servo.Direction.REVERSE);
 
-
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
 

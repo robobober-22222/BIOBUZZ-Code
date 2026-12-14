@@ -41,5 +41,3 @@ public class AutoRedCompletePartner extends OpMode {
         pedro.update();
     }
 }
-
-

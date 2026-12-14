@@ -4,13 +4,11 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 
-
 @Autonomous(name = "Auto No Shooter Partner")
 public class AutoNoShooterPartner extends LinearOpMode{
     DrivetrainHardware robot;
     @Override
     public void runOpMode() {
-
         // Connect and prepare the robot hardware
         robot = new DrivetrainHardware(this);
         robot.initialize();
@@ -53,7 +51,6 @@ public class AutoNoShooterPartner extends LinearOpMode{
             sleep(200);
             robot.driveSide(100,0.5);
             robot.driveStraight(170,0.5);
-
         }
     }
 }

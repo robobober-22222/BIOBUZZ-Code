@@ -8,7 +8,6 @@ public class AutoPreloadPartnerFlower extends LinearOpMode{
     DrivetrainHardware robot;
     @Override
     public void runOpMode() {
-
         // Connect and prepare the robot hardware
         robot = new DrivetrainHardware(this);
         robot.initialize();

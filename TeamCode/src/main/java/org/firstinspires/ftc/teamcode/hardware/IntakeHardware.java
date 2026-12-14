@@ -9,8 +9,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class IntakeHardware {
     private DcMotor intake;
-
-
     Servo IntakeServoLeft;
     Servo IntakeServoRight;
     double positionLeft = 0;
@@ -29,16 +27,13 @@ public class IntakeHardware {
 
         IntakeServoLeft = opMode.hardwareMap.get(Servo.class, "IntakeServoLeft");
         IntakeServoRight = opMode.hardwareMap.get(Servo.class,"IntakeServoRight");
-
         SeperatorServo = opMode.hardwareMap.get(Servo.class,"SeperatorServo");
 
         IntakeServoRight.setDirection(Servo.Direction.REVERSE);
-
         SeperatorServo.setDirection(Servo.Direction.REVERSE);
 
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
-
         IntakeServoRight.scaleRange(-1,1);
         IntakeServoRight.setPosition(0);
 
@@ -49,12 +44,7 @@ public class IntakeHardware {
     public void intakeStart(double power) {
         intake.setPower(power);
     }
-    public void intakeStop(){
-        intake.setPower(0);
-    }
-
-
-
+    public void intakeStop(){ intake.setPower(0); }
     // ====== POLLEN RETRIEVAL ======
     public void upPollenRetriveal() {
         positionLeft = 0;
@@ -74,9 +64,7 @@ public class IntakeHardware {
         opMode.telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
         opMode.telemetry.addData("ServoRight",IntakeServoRight.getPosition());
         opMode.telemetry.update();
-
     }
-
         public void closeServoSeperator() {
             positionSeparator = 0.525;
             SeperatorServo.setPosition(positionSeparator);
@@ -89,7 +77,4 @@ public class IntakeHardware {
             opMode.telemetry.addData("Seperator",SeperatorServo.getPosition());
             opMode.telemetry.update();
             }
-
         }
-
-

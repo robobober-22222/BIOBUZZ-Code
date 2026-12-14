@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode.testing.drivetrain;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -13,7 +12,6 @@ public class AutoGardenDrivetrain extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
         // Connect and prepare the robot hardware
         robot = new DrivetrainHardware(this);
         robot.initialize();
