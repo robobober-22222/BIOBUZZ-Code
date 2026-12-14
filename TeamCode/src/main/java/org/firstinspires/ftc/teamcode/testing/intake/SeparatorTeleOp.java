@@ -5,28 +5,23 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
+
 @TeleOp(name = "Separator TeleOp")
 public class SeparatorTeleOp extends LinearOpMode {
-
-    Servo SeperatorServo;
-    double position = 0;
+    IntakeHardware robot;
 // 0.525 servo down
 
     @Override
     public void runOpMode() {
-        SeperatorServo = hardwareMap.get(Servo.class, "SeperatorServo");
-        SeperatorServo.scaleRange(-1,1);
-        SeperatorServo.setPosition(0);
         waitForStart();
         while (opModeIsActive()) {
-            if (gamepad1.aWasPressed()) {
-                position -= 0.05;
-            } else if (gamepad1.bWasPressed()) {
-                position += 0.05;
+            if(gamepad1.y){
+                robot.closeServoSeperator();
             }
-            SeperatorServo.setPosition(position);
-            telemetry.addData("Servo Seperator",SeperatorServo.getPosition());
-            telemetry.update();
+            else if(gamepad1.x){
+                robot.openServoSeperator();
+            }
             sleep(100);
         }
     }
