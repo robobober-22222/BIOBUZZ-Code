@@ -34,7 +34,6 @@ public class IntakeHardware {
 
         IntakeServoRight.setDirection(Servo.Direction.REVERSE);
 
-        SeperatorServo.setDirection(Servo.Direction.REVERSE);
 
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);

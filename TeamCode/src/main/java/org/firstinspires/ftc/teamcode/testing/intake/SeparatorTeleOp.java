@@ -15,6 +15,8 @@ public class SeparatorTeleOp extends LinearOpMode {
     @Override
     public void runOpMode() {
         waitForStart();
+        robot = new IntakeHardware(this);
+        robot.intakeInitialize();
         while (opModeIsActive()) {
             if(gamepad1.y){
                 robot.closeServoSeperator();
