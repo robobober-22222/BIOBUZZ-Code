@@ -61,7 +61,7 @@ public class IntakeHardware {
     }
     public void downPollenRetrieval(){
         positionLeft = 0.525;
-        positionRight = 0.525; //
+        positionRight = 0.525; // both servos go down to the same position
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
         opMode.telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());

@@ -45,30 +45,30 @@ public class TeleOpOfficial extends LinearOpMode{
         waitForStart();
 
         while (opModeIsActive()){
-            // ------ Gamepad Trackers ------ //
+            // ------ Gamepad Trackers ------
             double straightPower = gamepad1.left_stick_y * -1;
             double rotatePower = gamepad1.right_stick_x;
             double sidePower = gamepad1.right_trigger - gamepad1.left_trigger;
             double intakeRotate = gamepad2.left_stick_y;
             double sliderPower = gamepad2.right_stick_y;
 
+            // ------ FlowerBox Servo ------
             if(gamepad2.a){
                 if (flowerServo){
                     flowerBox.servoTurn(0.09); flowerServo = false;
-                }
-                else{
+                } else{
                     flowerBox.servoTurn(0); flowerServo = true;
                 }
             }
-
+            // ------ Pollen Retrieval ------
             if(gamepad2.b){
-                if (intakeRetriever){
+                if (intakeRetriever) {
                     intake.upPollenRetrieval(); intakeRetriever = false;
                 } else {
                     intake.downPollenRetrieval(); intakeRetriever = true;
                 }
             }
-
+            // ------ Separator ------
             if(gamepad2.x){
                 if (intakeSeparator){
                     intake.openServoSeparator(); intakeSeparator = false;
@@ -80,7 +80,6 @@ public class TeleOpOfficial extends LinearOpMode{
             if (gamepad1.x){
                 flowerBox.TeleSlide(2100,0.5); // shouldn't be pressed if robot slider isn't below
             }
-
             if (gamepad1.y){
                 flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
             }

@@ -18,10 +18,10 @@ public class SeparatorTeleOp extends LinearOpMode {
         robot.intakeInitialize();
         while (opModeIsActive()) {
             if (gamepad1.y){
-                robot.closeServoSeperator();
+                robot.closeServoSeparator();
             }
             else if (gamepad1.x){
-                robot.openServoSeperator();
+                robot.openServoSeparator();
             }
             sleep(100);
         }
