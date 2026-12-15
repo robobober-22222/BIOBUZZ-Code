@@ -30,7 +30,7 @@ public class TeleOpOfficial extends LinearOpMode{
 
         while(opModeInInit()){
             intake.upPollenRetrieval();;
-            intake.closeServoSeparator();
+            intake.openServoSeparator();
         }
 
         waitForStart();
@@ -43,7 +43,7 @@ public class TeleOpOfficial extends LinearOpMode{
             double intakeRotate = gamepad2.left_stick_y;
             double sliderPower = gamepad2.right_stick_y;
 
-            if (gamepad2.a){
+            if(gamepad2.a){
                 if (flowerServo){
                     flowerBox.servoTurn(0.09); flowerServo = false;
                 }
@@ -52,7 +52,7 @@ public class TeleOpOfficial extends LinearOpMode{
                 }
             }
 
-            if (gamepad2.b){
+            if(gamepad2.b){
                 if (intakeRetriever){
                     intake.upPollenRetrieval(); intakeRetriever = false;
                 } else {
@@ -60,7 +60,7 @@ public class TeleOpOfficial extends LinearOpMode{
                 }
             }
 
-            if (gamepad2.x){
+            if(gamepad2.x){
                 if (intakeSeparator){
                     intake.openServoSeparator(); intakeSeparator = false;
                 } else {
@@ -74,6 +74,18 @@ public class TeleOpOfficial extends LinearOpMode{
 
             if (gamepad1.y){
                 flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
+            }
+            if (gamepad1.dpad_down){
+                pedro.TeleMove(14.52,46.6,0);
+            }
+            if (gamepad1.dpad_right){
+                pedro.TeleMove(95,13,90);
+            }
+            if (gamepad1.dpad_up){
+                pedro.TeleMove(128.5,95,180);
+            }
+            if (gamepad1.dpad_left){
+                pedro.TeleMove(47,128,-90);
             }
 
             // ------ Movement Calculations ------ //
