@@ -26,7 +26,6 @@ public class FlowerBoxHardware {
         touchSensorFlowerBox = opMode.hardwareMap.get(TouchSensor.class, "touchSensorFlowerBox");
         flowerBoxTip.scaleRange(-1, 1); // Limits
 
-
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
         flowerBox.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
@@ -35,27 +34,27 @@ public class FlowerBoxHardware {
     }
 
     // ====== Move Slider to Position ======
-    public void slide(double position, double sliderPower){
-        //TODO: add max position
+    public void slide(double targetTicks, double sliderPower) {
+        // TODO: add max position
         sliderPower = Math.abs(sliderPower); // sliderPower is a magnitude, not a direction. This protects against value errors leading to potential hardware damage.
         if (!opMode.opModeIsActive()){ // exit the method if opMode is inactive
             return;
         }
         // protection against negative position numbers
-        if (position <= 0) {
-            setSlidePower(-sliderPower);
-            while (opMode.opModeIsActive() && !(touchSensorFlowerBox.isPressed())){
+        if (targetTicks <= 0) { // target position
+            setSlidePower(-sliderPower); //
+            while (opMode.opModeIsActive() && !(touchSensorFlowerBox.isPressed())){ // move slider until the button is pressed
                 showSlideTelemetry();
                 opMode.idle();
             }
             stopFlower();
-        } else {
+        } else { // position is positive
             if (!touchSensorFlowerBox.isPressed()){
                 slide(0, sliderPower);
             }
             resetFlower();
             setSlidePower(sliderPower);
-            while (opMode.opModeIsActive() && Math.abs(flowerBox.getCurrentPosition()) < Math.abs(position * TICKS_PER_MM)){
+            while (opMode.opModeIsActive() && Math.abs(flowerBox.getCurrentPosition()) < Math.abs(targetTicks)){
                 showSlideTelemetry();
                 opMode.idle();
             }
@@ -63,7 +62,7 @@ public class FlowerBoxHardware {
         }
         opMode.sleep(50);
     }
-    public void TeleSlide(double ticks, double Power){
+    public void TeleSlide(double ticks, double Power) {
         resetFlower();
         setSlidePower(Power);
         while (opMode.opModeIsActive() && Math.abs(flowerBox.getCurrentPosition()) < Math.abs(ticks)){
@@ -127,6 +126,7 @@ public class FlowerBoxHardware {
         }
     }
 
+    // ====== HELPER METHODS ======
     public void resetFlower(){
         flowerBox.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flowerBox.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
