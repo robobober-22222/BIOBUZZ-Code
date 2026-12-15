@@ -29,8 +29,8 @@ public class TeleOpOfficial extends LinearOpMode{
         flowerBox.flowerInitialize();
 
         while(opModeInInit()){
-            intake.upPollenRetriveal();
-            intake.closeServoSeperator();
+            intake.upPollenRetrieval();;
+            intake.closeServoSeparator();
         }
 
         waitForStart();
@@ -54,17 +54,17 @@ public class TeleOpOfficial extends LinearOpMode{
 
             if (gamepad2.b){
                 if (intakeRetriever){
-                    intake.upPollenRetriveal(); intakeRetriever = false;
+                    intake.upPollenRetrieval(); intakeRetriever = false;
                 } else {
-                    intake.downPollenRetriveial(); intakeRetriever = true;
+                    intake.downPollenRetrieval(); intakeRetriever = true;
                 }
             }
 
             if (gamepad2.x){
                 if (intakeSeparator){
-                    intake.openServoSeperator(); intakeSeparator = false;
+                    intake.openServoSeparator(); intakeSeparator = false;
                 } else {
-                    intake.closeServoSeperator(); intakeSeparator = true;
+                    intake.closeServoSeparator(); intakeSeparator = true;
                 }
             }
 
