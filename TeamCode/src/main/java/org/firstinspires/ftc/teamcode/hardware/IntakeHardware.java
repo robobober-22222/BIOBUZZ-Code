@@ -44,7 +44,10 @@ public class IntakeHardware {
     public void intakeStart(double power) {
         intake.setPower(power);
     }
-    public void intakeStop(){ intake.setPower(0); }
+    public void intakeStop() {
+        intake.setPower(0);
+    }
+
     // ====== POLLEN RETRIEVAL ======
     public void upPollenRetrieval() {
         positionLeft = 0;
@@ -58,7 +61,7 @@ public class IntakeHardware {
     }
     public void downPollenRetrieval(){
         positionLeft = 0.525;
-        positionRight= 0.525;
+        positionRight = 0.525; //
         IntakeServoLeft.setPosition(positionLeft);
         IntakeServoRight.setPosition(positionRight);
         opMode.telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
