@@ -10,26 +10,25 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class DrivetrainHardware {
 
-    // ====== HARDWARE OBJECTS ====== //
+    // ====== HARDWARE OBJECTS ======
     private DcMotor leftFront;
     private DcMotor leftBack;
     private DcMotor rightFront;
     private DcMotor rightBack;
     private IMU imu;
 
-    // ====== MECANUM CONSTANTS ====== //
+    // ====== MECANUM CONSTANTS ======
     private final double MOTOR_TICKS = 384.5;
     private final double WHEEL_DIAMETER_CM = 10.4;
     private final double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER_CM * Math.PI;
     private final double TICKS_PER_CM = MOTOR_TICKS / WHEEL_CIRCUMFERENCE;
-
     private LinearOpMode opMode; // This lets us use OpMode features like sleep()
     public DrivetrainHardware(LinearOpMode opMode) {
         this.opMode = opMode;
     }
 
     public void initialize() {
-        // ====== HARDWARE INIT ====== //
+        // ====== HARDWARE INIT ======
         leftFront = opMode.hardwareMap.get(DcMotor.class, "leftFront");
         leftBack = opMode.hardwareMap.get(DcMotor.class, "leftBack");
         rightFront = opMode.hardwareMap.get(DcMotor.class, "rightFront");
@@ -37,7 +36,7 @@ public class DrivetrainHardware {
 
         imu = opMode.hardwareMap.get(IMU.class, "imu");
 
-        // ------ DcMotor Modes ------ //
+        // ====== DcMotor Modes ======
         leftFront.setDirection(DcMotor.Direction.FORWARD);
         leftBack.setDirection(DcMotor.Direction.FORWARD);
         rightFront.setDirection(DcMotor.Direction.FORWARD);
@@ -48,18 +47,18 @@ public class DrivetrainHardware {
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        // ------ IMU Init ------ //
-        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP; // TODO: don't fotget to change it if we change driver hub
+        // ------ IMU Init ------
+        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP; // TODO: don't forget to change it if we change driver hub
         RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
         IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(logoDirection, usbDirection));
 
-        // ------ Reset Values ------ //
+        // ------ Reset Values ------
         imu.initialize(parameters);
         imu.resetYaw();
         resetEncoders();
     }
 
-    // ====== STRAIGHT DRIVE ====== //
+    // ====== STRAIGHT DRIVE ======
     public void driveStraight(double distance, double power) {
         resetEncoders();
 
@@ -77,7 +76,7 @@ public class DrivetrainHardware {
         opMode.sleep(500);
     }
 
-    // ====== ROTATE DRIVE ====== //
+    // ====== ROTATE DRIVE ======
     public void driveRotate(double angle, double power) {
         imu.resetYaw();
 
@@ -95,7 +94,7 @@ public class DrivetrainHardware {
         stopMotors();
         opMode.sleep(500);
     }
-    // ====== STRAFE DRIVE ====== //
+    // ====== STRAFE DRIVE ======
     public void driveSide(double distance, double power) {
         resetEncoders();
 
@@ -113,7 +112,7 @@ public class DrivetrainHardware {
         opMode.sleep(500);
     }
 
-    // ====== RESET ENCODERS ====== //
+    // ====== RESET ENCODERS ======
     public void resetEncoders() {
         leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -126,12 +125,12 @@ public class DrivetrainHardware {
         rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
-    // ====== STOP MOTORS ====== //
+    // ====== STOP MOTORS ======
     public void stopMotors() {
         setDrivePower(0, 0, 0, 0);
     }
 
-    // ====== SET DRIVE POWER ====== //
+    // ====== SET DRIVE POWER ======
     public void setDrivePower(double leftFrontPower, double leftBackPower, double rightFrontPower, double rightBackPower) {
         leftFront.setPower(leftFrontPower);
         leftBack.setPower(leftBackPower);
