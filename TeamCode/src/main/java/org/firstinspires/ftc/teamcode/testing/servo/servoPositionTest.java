@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "Servo Get Position Test")
-public class servoGetPositionTest extends LinearOpMode {
+@TeleOp(name = "Servo Position Test")
+public class servoPositionTest extends LinearOpMode {
     private Servo testServo;
     double servoPos = 0;
 
