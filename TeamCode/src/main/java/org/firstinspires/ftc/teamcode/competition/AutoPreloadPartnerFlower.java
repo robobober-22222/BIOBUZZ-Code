@@ -1,9 +1,10 @@
 package org.firstinspires.ftc.teamcode.competition;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 
-@Autonomous(name = "Auto Preload Partner Flower")
+@Disabled()
 public class AutoPreloadPartnerFlower extends LinearOpMode{
     DrivetrainHardware robot;
     @Override

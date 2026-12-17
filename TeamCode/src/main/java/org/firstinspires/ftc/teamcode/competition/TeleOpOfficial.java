@@ -1,7 +1,13 @@
 package org.firstinspires.ftc.teamcode.competition;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.pedropathing.api.PoseFactory;
+
+
+
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 import org.firstinspires.ftc.teamcode.hardware.FlowerBoxHardware;
 import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
@@ -17,6 +23,8 @@ public class TeleOpOfficial extends LinearOpMode{
     boolean flowerServo = true;
     boolean intakeRetriever = true;
     boolean intakeSeparator = true;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final Pose startingPose = poseFactory.of(130.77, 24.23, 90);
 
     @Override
     public void runOpMode(){
@@ -27,6 +35,7 @@ public class TeleOpOfficial extends LinearOpMode{
         intake.intakeInitialize();
         flowerBox = new FlowerBoxHardware(this);
         flowerBox.flowerInitialize();
+        pedro = new PedroPathingFunctions(hardwareMap,startingPose);
 
         while(opModeInInit()){
             intake.upPollenRetrieval();;
