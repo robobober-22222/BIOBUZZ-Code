@@ -24,7 +24,7 @@ public class TeleOpFlowerBoxFirstTest extends LinearOpMode {
                 robot.servoTurn(0.09);
             }
             if (gamepad1.dpadLeftWasPressed()) {
-                robot.servoTurn(-0.9);
+                robot.servoTurn(-0.09);
             }
             if (gamepad1.dpadUpWasPressed()) {
                 robot.servoTurn(0);
