@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.hardware;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.DcMotorSimple; // isn't used?
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -20,18 +20,15 @@ public class DrivetrainHardware {
     // ====== MECANUM CONSTANTS ======
     private final double MOTOR_TICKS = 384.5;
     private final double WHEEL_DIAMETER_CM = 10.4;
-
     private final double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER_CM * Math.PI;
-
     private final double TICKS_PER_CM = MOTOR_TICKS / WHEEL_CIRCUMFERENCE;
-
     private LinearOpMode opMode; // This lets us use OpMode features like sleep()
     public DrivetrainHardware(LinearOpMode opMode) {
         this.opMode = opMode;
     }
 
-    public void initialize() {
 
+    public void initialize() {
         // ====== HARDWARE INIT ======
         leftFront = opMode.hardwareMap.get(DcMotor.class, "leftFront");
         leftBack = opMode.hardwareMap.get(DcMotor.class, "leftBack");
@@ -40,7 +37,7 @@ public class DrivetrainHardware {
 
         imu = opMode.hardwareMap.get(IMU.class, "imu");
 
-        // ------ DcMotor Modes ------
+        // ====== DcMotor Modes ======
         leftFront.setDirection(DcMotor.Direction.FORWARD);
         leftBack.setDirection(DcMotor.Direction.FORWARD);
         rightFront.setDirection(DcMotor.Direction.FORWARD);
@@ -52,7 +49,7 @@ public class DrivetrainHardware {
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // ------ IMU Init ------
-        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP;
+        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP; // TODO: don't forget to change it if we change driver hub
         RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
         IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(logoDirection, usbDirection));
 
@@ -64,7 +61,6 @@ public class DrivetrainHardware {
 
     // ====== STRAIGHT DRIVE ======
     public void driveStraight(double distance, double power) {
-
         resetEncoders();
 
         power = Math.abs(power);
@@ -76,13 +72,13 @@ public class DrivetrainHardware {
         while (opMode.opModeIsActive() && Math.abs(leftFront.getCurrentPosition()) < Math.abs(distance * TICKS_PER_CM)) {
             opMode.idle();
         }
+
         stopMotors();
         opMode.sleep(500);
     }
 
     // ====== ROTATE DRIVE ======
     public void driveRotate(double angle, double power) {
-
         imu.resetYaw();
 
         power = Math.abs(power);
@@ -95,6 +91,7 @@ public class DrivetrainHardware {
         while (opMode.opModeIsActive() && Math.abs(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES)) < Math.abs(angle)) {
             opMode.idle();
         }
+
         stopMotors();
         opMode.sleep(500);
     }
@@ -111,23 +108,25 @@ public class DrivetrainHardware {
         while (opMode.opModeIsActive() && Math.abs(leftFront.getCurrentPosition()) < Math.abs(distance) * TICKS_PER_CM) {
             opMode.idle();
         }
+
         stopMotors();
         opMode.sleep(500);
     }
 
     // ====== RESET ENCODERS ======
-    public void resetEncoders() {
 
+    public void resetEncoders() {
         leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        leftFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        leftBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
+
 
     // ====== STOP MOTORS ======
     public void stopMotors() {
@@ -141,5 +140,4 @@ public class DrivetrainHardware {
         rightFront.setPower(rightFrontPower);
         rightBack.setPower(rightBackPower);
     }
-
 }

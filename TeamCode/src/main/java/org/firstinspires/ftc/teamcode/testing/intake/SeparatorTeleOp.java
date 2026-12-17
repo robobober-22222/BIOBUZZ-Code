@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
-
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -18,11 +17,11 @@ public class SeparatorTeleOp extends LinearOpMode {
         robot = new IntakeHardware(this);
         robot.intakeInitialize();
         while (opModeIsActive()) {
-            if(gamepad1.y){
-                robot.closeServoSeperator();
+            if (gamepad1.y){
+                robot.closeServoSeparator();
             }
-            else if(gamepad1.x){
-                robot.openServoSeperator();
+            else if (gamepad1.x){
+                robot.openServoSeparator();
             }
             sleep(100);
         }
