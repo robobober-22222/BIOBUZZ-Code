@@ -27,13 +27,13 @@ public class servoGetPositionTest extends LinearOpMode {
             // ======== 0.1 ADJUSTMENT ========
             if (gamepad1.yWasPressed() && servoPos <= 0.9) {
                 servoPos += 0.1;
-            } else if (gamepad1.bWasPressed() && servoPos > 0.1) {
+            } else if (gamepad1.aWasPressed() && servoPos > 0.1) {
                 servoPos -= 0.1;
             }
             // ======== 0.01 ADJUSTMENT ========
-            if (gamepad1.xWasPressed() && servoPos <= 0.99) {
+            if (gamepad1.bWasPressed() && servoPos <= 0.99) {
                 servoPos += 0.01;
-            } else if (gamepad1.aWasPressed() && servoPos > 0.01) {
+            } else if (gamepad1.xWasPressed() && servoPos > 0.01) {
                 servoPos -= 0.01;
             }
 
@@ -41,7 +41,8 @@ public class servoGetPositionTest extends LinearOpMode {
 
             // ====== TELEMETRY ======
             telemetry.addLine("D-pad up/down = 1/0, y/b = +/-0.1, x/a = +/-0.01");
-            telemetry.addData("Position", servoPos);
+            telemetry.addData("Position", testServo.getPosition());
+            telemetry.update();
         }
     }
 }
