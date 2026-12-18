@@ -8,45 +8,47 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "TeleOp Pollen Retriever")
 public class PollenRetriever extends LinearOpMode {
 
-    Servo IntakeServoLeft;
-    Servo IntakeServoRight;
-    double positionLeft = 0;
-    double positionRight = 0;
-// 0.525 servo Left
-// ??? servo Right
+    Servo intakeServoLeft;
+    Servo intakeServoRight;
+    final double retrieverUp = 0;
+    final double retrieverDown = 0.525;
+    double positionLeft = retrieverUp;
+    double positionRight = retrieverUp;
+    
 
     @Override
     public void runOpMode() {
-        IntakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
-        IntakeServoRight = hardwareMap.get(Servo.class,"IntakeServoRight");
-
-        IntakeServoRight.setDirection(Servo.Direction.REVERSE);
-
-        IntakeServoLeft.scaleRange(-1,1);
-        IntakeServoLeft.setPosition(0);
-
-        IntakeServoRight.scaleRange(-1,1);
-        IntakeServoRight.setPosition(0);
+        // ======== SERVO SETUP ========
+        intakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
+        intakeServoRight = hardwareMap.get(Servo.class,"IntakeServoRight");
+                
+        intakeServoRight.setDirection(Servo.Direction.REVERSE);
+        intakeServoLeft.scaleRange(-1,1);
+        intakeServoRight.scaleRange(-1,1);
+        
+        intakeServoLeft.setPosition(0);
+        intakeServoRight.setPosition(0);
+        
         waitForStart();
 
         while (opModeIsActive()) {
             if (gamepad1.aWasPressed()){
-                positionLeft = 0;
-                positionRight = 0;
+                positionLeft = retrieverUp;
+                positionRight = retrieverUp;
             } else if (gamepad1.bWasPressed()) {
-                positionLeft = 0.525;
-                positionRight = 0.525;
+                positionLeft = retrieverDown;
+                positionRight = retrieverDown;
             }
-            IntakeServoLeft.setPosition(positionLeft);
-            IntakeServoRight.setPosition(positionRight);
+            intakeServoLeft.setPosition(positionLeft);
+            intakeServoRight.setPosition(positionRight);
 
-            telemetry.addData("ServoLeft",IntakeServoLeft.getPosition());
-            telemetry.addData("ServoRight",IntakeServoRight.getPosition());
+            telemetry.addData("ServoLeft", intakeServoLeft.getPosition());
+            telemetry.addData("ServoRight", intakeServoRight.getPosition());
             telemetry.update();
 
-            sleep(100);
+            sleep(50);
         }
-        // IntakeServoLeft.setPosition(0); if works correctly.
-        // IntakeServoRight.setPosition(0);
+        intakeServoLeft.setPosition(0);
+        intakeServoRight.setPosition(0);
     }
 }

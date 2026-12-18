@@ -29,6 +29,8 @@ public class FlowerBoxHardware {
         flowerBox.setDirection(DcMotor.Direction.REVERSE);
         flowerBox.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+    //    flowerBoxTip.setDirection(Servo.Direction.REVERSE);
+
         flowerBox.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flowerBox.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }

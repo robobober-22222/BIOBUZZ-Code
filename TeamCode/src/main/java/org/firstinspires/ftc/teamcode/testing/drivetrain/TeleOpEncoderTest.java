@@ -9,7 +9,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 @TeleOp(name = "TeleOp Encoder Test")
 public class TeleOpEncoderTest extends LinearOpMode {
-
+    // NOTE: This is a simple test and was created with an agent to quickly test encoders
     @Override
     public void runOpMode() {
         DrivetrainHardware robot = new DrivetrainHardware(this);
