@@ -73,6 +73,19 @@ public class FlowerBoxHardware {
         }
         stopFlower();
     }
+    public void slideDown(double sliderPower) {
+        // TODO: add max position
+        sliderPower = Math.abs(sliderPower); // sliderPower is a magnitude, not a direction. This protects against value errors leading to potential hardware damage.
+        if (!opMode.opModeIsActive()){ // exit the method if opMode is inactive
+            return;
+        }
+        setSlidePower(-sliderPower); //
+        while (opMode.opModeIsActive() && !(touchSensorFlowerBox.isPressed())){ // move slider until the button is pressed
+                showSlideTelemetry();
+                opMode.idle();
+            }
+            stopFlower();
+        }
 
     // ====== Turn Servo to Position ======
     public void servoTurn(double position) {
