@@ -18,14 +18,12 @@ public class TeleOpOfficial extends LinearOpMode{
     DrivetrainHardware robot;
     IntakeHardware intake;
     FlowerBoxHardware flowerBox;
-    PedroPathingFunctions pedro;
+
 
     boolean flowerServo = true;
     boolean intakeRetriever = true;
     boolean intakeSeparator = true;
-    boolean pedroMove = false;
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startingPose = poseFactory.of(132.18, 8.75, 90);
+
 
     @Override
     public void runOpMode(){
@@ -36,7 +34,7 @@ public class TeleOpOfficial extends LinearOpMode{
         intake.intakeInitialize();
         flowerBox = new FlowerBoxHardware(this);
         flowerBox.flowerInitialize();
-        pedro = new PedroPathingFunctions(hardwareMap,startingPose);
+
 
         while(opModeInInit()){
             intake.upPollenRetrieval();;
@@ -47,7 +45,6 @@ public class TeleOpOfficial extends LinearOpMode{
 
         while (opModeIsActive()){
 
-            pedro.update();
 
             // ------ Gamepad Trackers ------
             double straightPower = gamepad1.left_stick_y * -1;
@@ -80,9 +77,7 @@ public class TeleOpOfficial extends LinearOpMode{
                     intake.closeServoSeparator(); intakeSeparator = true;
                 }
             }
-            if(gamepad1.a){
-                pedro.cancelTeleMove();
-            }
+
 
             if (gamepad1.x){
                 flowerBox.TeleSlide(2100,0.5); // shouldn't be pressed if robot slider isn't below
@@ -90,37 +85,19 @@ public class TeleOpOfficial extends LinearOpMode{
             if (gamepad1.y){
                 flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
             }
-            if (gamepad1.dpad_down){
-                pedroMove = true;
-                pedro.TeleMove(14.52,46.6,0);
-            }
-            if (gamepad1.dpad_right){
-                pedroMove = true;
-                pedro.TeleMove(95,13,90);
-            }
-            if (gamepad1.dpad_up){
-                pedroMove = true;
-                pedro.TeleMove(128.5,95,180);
-            }
-            if (gamepad1.dpad_left){
-                pedroMove = true;
-                pedro.TeleMove(47,128,-90);
-            }
-            if (straightPower >= 0.05 || rotatePower >= 0.05 || straightPower <= -0.05 || rotatePower <= -0.05 || sidePower>=0.05 || sidePower<=-0.05  ){
-                pedroMove = false;
-            }
+
 
             // ------ Movement Calculations ------ //
             double leftFrontDrive = (straightPower + rotatePower + sidePower) * 0.6;
             double leftBackDrive = (straightPower + rotatePower - sidePower) * 0.6;
             double rightFrontDrive = (straightPower - rotatePower - sidePower) * 0.6;
             double rightBackDrive = (straightPower - rotatePower + sidePower) * 0.6;
-            if(!pedroMove) {
-                robot.setDrivePower(leftFrontDrive, leftBackDrive, rightFrontDrive, rightBackDrive);
-            }
+
             intake.intakeStart(intakeRotate*0.6);
             flowerBox.setSlidePower(sliderPower);
         }
         robot.setDrivePower(0,0,0,0);
+        flowerBox.setSlidePower(0);
+        intake.intakeStart(0);
     }
 }
