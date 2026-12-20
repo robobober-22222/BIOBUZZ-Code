@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 
-@Autonomous(name = "AutoLeavePark")
+@Disabled()
 public class AutoLeavePark extends LinearOpMode{
     DrivetrainHardware robot;
     @Override

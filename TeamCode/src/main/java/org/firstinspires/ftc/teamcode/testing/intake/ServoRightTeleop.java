@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "Servo Right Teleop")
+@Disabled()
 public class ServoRightTeleop extends LinearOpMode {
 
     Servo IntakeServoRight;

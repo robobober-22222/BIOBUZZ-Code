@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.testing.drivetrain;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
-@TeleOp(name = "TeleOp Encoder Test")
+@Disabled()
 public class TeleOpEncoderTest extends LinearOpMode {
     // NOTE: This is a simple test and was created with an agent to quickly test encoders
     @Override
