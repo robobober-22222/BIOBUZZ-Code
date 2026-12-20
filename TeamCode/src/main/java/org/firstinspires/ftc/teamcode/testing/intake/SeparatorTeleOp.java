@@ -1,12 +1,13 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 
-@TeleOp(name = "Separator TeleOp")
+@Disabled()
 public class SeparatorTeleOp extends LinearOpMode {
     IntakeHardware robot;
 // 0.525 servo down
