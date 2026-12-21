@@ -79,12 +79,7 @@ public class TeleOpOfficial extends LinearOpMode{
             }
 
 
-            if (gamepad1.x){
-                flowerBox.TeleSlide(2100,0.5); // shouldn't be pressed if robot slider isn't below
-            }
-            if (gamepad1.y){
-                flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
-            }
+
 
 
             // ------ Movement Calculations ------ //
@@ -92,6 +87,8 @@ public class TeleOpOfficial extends LinearOpMode{
             double leftBackDrive = (straightPower + rotatePower - sidePower) * 0.6;
             double rightFrontDrive = (straightPower - rotatePower - sidePower) * 0.6;
             double rightBackDrive = (straightPower - rotatePower + sidePower) * 0.6;
+            robot.setDrivePower(leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive);
+
 
             intake.intakeStart(intakeRotate*0.6);
             flowerBox.setSlidePower(sliderPower);

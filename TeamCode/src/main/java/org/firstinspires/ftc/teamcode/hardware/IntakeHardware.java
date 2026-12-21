@@ -29,8 +29,9 @@ public class IntakeHardware {
         IntakeServoRight = opMode.hardwareMap.get(Servo.class,"IntakeServoRight");
         SeparatorServo = opMode.hardwareMap.get(Servo.class,"SeperatorServo"); // TODO: Fix name in config
 
-        IntakeServoRight.setDirection(Servo.Direction.REVERSE);
-        SeparatorServo.setDirection(Servo.Direction.REVERSE);
+        IntakeServoRight.setDirection(Servo.Direction.FORWARD);
+        IntakeServoLeft.setDirection(Servo.Direction.REVERSE);
+        SeparatorServo.setDirection(Servo.Direction.FORWARD);
 
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
