@@ -11,18 +11,19 @@ import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 public class SeparatorTeleOp extends LinearOpMode {
     IntakeHardware robot;
 // 0.525 servo down
-
+    boolean intakeSeparator;
     @Override
     public void runOpMode() {
-        waitForStart();
         robot = new IntakeHardware(this);
         robot.intakeInitialize();
+        waitForStart();
         while (opModeIsActive()) {
-            if (gamepad1.y){
-                robot.closeServoSeparator();
-            }
-            else if (gamepad1.x){
-                robot.openServoSeparator();
+            if(gamepad2.x){
+                if (intakeSeparator) {
+                    robot.closeServoSeparator(); intakeSeparator = false;
+                } else {
+                    robot.openServoSeparator(); intakeSeparator = true;
+                }
             }
             sleep(100);
         }
