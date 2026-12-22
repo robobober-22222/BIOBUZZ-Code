@@ -15,6 +15,7 @@ public class ServoLeftTeleop extends LinearOpMode {
     @Override
     public void runOpMode() {
         IntakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
+        IntakeServoLeft.setDirection(Servo.Direction.FORWARD);
         IntakeServoLeft.scaleRange(-1,1);
         IntakeServoLeft.setPosition(0);
         waitForStart();

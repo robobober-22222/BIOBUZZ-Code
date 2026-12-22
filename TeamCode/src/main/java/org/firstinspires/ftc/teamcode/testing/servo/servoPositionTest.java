@@ -10,8 +10,9 @@ public class servoPositionTest extends LinearOpMode {
     double servoPos = 0;
 
     public void runOpMode() {
-        testServo = hardwareMap.servo.get("testServo");
-
+        testServo = hardwareMap.servo.get("flowerBoxTip");
+        testServo.setPosition(0);
+        testServo.setDirection(Servo.Direction.FORWARD);
         telemetry.addLine("Ready");
         telemetry.update();
 

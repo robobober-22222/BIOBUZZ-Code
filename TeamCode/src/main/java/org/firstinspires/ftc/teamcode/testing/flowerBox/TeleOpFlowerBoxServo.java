@@ -15,6 +15,7 @@ public class TeleOpFlowerBoxServo extends LinearOpMode {
     @Override
     public void runOpMode() {
         flowerBoxTip = hardwareMap.get(Servo.class, "flowerBoxTip");
+        flowerBoxTip.setDirection(Servo.Direction.FORWARD);
         flowerBoxTip.scaleRange(-1,1);
         flowerBoxTip.setPosition(0);
         waitForStart();
