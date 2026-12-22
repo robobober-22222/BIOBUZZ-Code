@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 
-@Disabled()
+@TeleOp(name = "Separator TeleOp")
 public class SeparatorTeleOp extends LinearOpMode {
     IntakeHardware robot;
 // 0.525 servo down
