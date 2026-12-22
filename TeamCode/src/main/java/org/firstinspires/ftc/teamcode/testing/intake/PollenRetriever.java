@@ -6,50 +6,24 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
+
 @TeleOp(name = "Pollen Retriever")
 public class PollenRetriever extends LinearOpMode {
-
-    Servo intakeServoLeft;
-    Servo intakeServoRight;
-    final double retrieverUp = 0;
-    final double retrieverDown = 0.525;
-    double positionLeft = retrieverUp;
-    double positionRight = retrieverUp;
-    
-
+    IntakeHardware robot;
     @Override
     public void runOpMode() {
         // ======== SERVO SETUP ========
-        intakeServoLeft = hardwareMap.get(Servo.class, "IntakeServoLeft");
-        intakeServoRight = hardwareMap.get(Servo.class,"IntakeServoRight");
-                
-        intakeServoRight.setDirection(Servo.Direction.REVERSE);
-        intakeServoLeft.scaleRange(-1,1);
-        intakeServoRight.scaleRange(-1,1);
-        
-        intakeServoLeft.setPosition(0);
-        intakeServoRight.setPosition(0);
-        
         waitForStart();
-
+        robot = new IntakeHardware(this);
+        robot.intakeInitialize();
         while (opModeIsActive()) {
-            if (gamepad1.aWasPressed()){
-                positionLeft = retrieverUp;
-                positionRight = retrieverUp;
-            } else if (gamepad1.bWasPressed()) {
-                positionLeft = retrieverDown;
-                positionRight = retrieverDown;
+            if (gamepad1.a){
+                robot.upPollenRetrieval();
             }
-            intakeServoLeft.setPosition(positionLeft);
-            intakeServoRight.setPosition(positionRight);
+            else if (gamepad1.b) {
+               robot.downPollenRetrieval();
+            }
 
-            telemetry.addData("ServoLeft", intakeServoLeft.getPosition());
-            telemetry.addData("ServoRight", intakeServoRight.getPosition());
-            telemetry.update();
-
-            sleep(50);
-        }
-        intakeServoLeft.setPosition(0);
-        intakeServoRight.setPosition(0);
     }
 }
