@@ -18,13 +18,12 @@ public class TeleOpOfficial extends LinearOpMode{
     DrivetrainHardware robot;
     IntakeHardware intake;
     FlowerBoxHardware flowerBox;
-    PedroPathingFunctions pedro;
+
 
     boolean flowerServo = true;
     boolean intakeRetriever = true;
     boolean intakeSeparator = true;
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startingPose = poseFactory.of(130.77, 24.23, 90);
+
 
     @Override
     public void runOpMode(){
@@ -35,7 +34,7 @@ public class TeleOpOfficial extends LinearOpMode{
         intake.intakeInitialize();
         flowerBox = new FlowerBoxHardware(this);
         flowerBox.flowerInitialize();
-        pedro = new PedroPathingFunctions(hardwareMap,startingPose);
+
 
         while(opModeInInit()){
             intake.upPollenRetrieval();;
@@ -45,6 +44,8 @@ public class TeleOpOfficial extends LinearOpMode{
         waitForStart();
 
         while (opModeIsActive()){
+
+
             // ------ Gamepad Trackers ------
             double straightPower = gamepad1.left_stick_y * -1;
             double rotatePower = gamepad1.right_stick_x;
@@ -77,35 +78,23 @@ public class TeleOpOfficial extends LinearOpMode{
                 }
             }
 
-            if (gamepad1.x){
-                flowerBox.TeleSlide(2100,0.5); // shouldn't be pressed if robot slider isn't below
-            }
-            if (gamepad1.y){
-                flowerBox.TeleSlide(2100,-0.5); // an error it would go down without checking button
-            }
-            if (gamepad1.dpad_down){
-                pedro.TeleMove(14.52,46.6,0);
-            }
-            if (gamepad1.dpad_right){
-                pedro.TeleMove(95,13,90);
-            }
-            if (gamepad1.dpad_up){
-                pedro.TeleMove(128.5,95,180);
-            }
-            if (gamepad1.dpad_left){
-                pedro.TeleMove(47,128,-90);
-            }
+
+
+
 
             // ------ Movement Calculations ------ //
             double leftFrontDrive = (straightPower + rotatePower + sidePower) * 0.6;
             double leftBackDrive = (straightPower + rotatePower - sidePower) * 0.6;
             double rightFrontDrive = (straightPower - rotatePower - sidePower) * 0.6;
             double rightBackDrive = (straightPower - rotatePower + sidePower) * 0.6;
+            robot.setDrivePower(leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive);
 
-            robot.setDrivePower(leftFrontDrive, leftBackDrive, rightFrontDrive, rightBackDrive);
+
             intake.intakeStart(intakeRotate*0.6);
             flowerBox.setSlidePower(sliderPower);
         }
         robot.setDrivePower(0,0,0,0);
+        flowerBox.setSlidePower(0);
+        intake.intakeStart(0);
     }
 }

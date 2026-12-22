@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -14,6 +16,7 @@ public class ServoRightTeleOp extends LinearOpMode {
     @Override
     public void runOpMode() {
         IntakeServoRight = hardwareMap.get(Servo.class, "IntakeServoRight");
+        IntakeServoRight.setDirection(Servo.Direction.FORWARD);
         IntakeServoRight.scaleRange(-1,1);
         IntakeServoRight.setPosition(0);
         waitForStart();

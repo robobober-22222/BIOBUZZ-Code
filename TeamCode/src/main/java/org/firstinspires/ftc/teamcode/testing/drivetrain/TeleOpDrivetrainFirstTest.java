@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.testing.drivetrain;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 
-@TeleOp(name = "TeleOp Drivetrain First Test")
+@Disabled()
 public class TeleOpDrivetrainFirstTest extends LinearOpMode{
     DrivetrainHardware robot;
 

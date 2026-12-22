@@ -1,11 +1,12 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "TeleOp Pollen Retriever")
+@TeleOp(name = "Pollen Retriever")
 public class PollenRetriever extends LinearOpMode {
 
     Servo intakeServoLeft;

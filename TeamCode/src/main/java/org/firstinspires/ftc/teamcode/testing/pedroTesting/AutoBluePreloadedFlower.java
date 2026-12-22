@@ -3,13 +3,14 @@ package org.firstinspires.ftc.teamcode.testing.pedroTesting;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.hardware.PedroPathingFunctions;
 
-@Autonomous(name = "Auto Blue Preloaded Flower")
+@Disabled()
 public class AutoBluePreloadedFlower extends OpMode {
 
     private PedroPathingFunctions pedro;
