@@ -9,20 +9,22 @@ import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 public class WheelIntake_Separator extends LinearOpMode {
     IntakeHardware robot;
     boolean intakeSeparator;
-    public void runOpMode(){
+    public void runOpMode() {
         waitForStart();
         robot = new IntakeHardware(this);
         robot.intakeInitialize();
-        while(opModeIsActive()){
-            if(gamepad2.x){
+        while (opModeIsActive()) {
+            if (gamepad2.x) {
                 if (intakeSeparator) {
-                    robot.closeServoSeparator(); intakeSeparator = false;
+                    robot.closeServoSeparator();
+                    intakeSeparator = false;
                 } else {
-                    robot.openServoSeparator(); intakeSeparator = true;
+                    robot.openServoSeparator();
+                    intakeSeparator = true;
                 }
             }
             double intakeRotate = -gamepad1.left_stick_y;
             robot.intakeStart(intakeRotate);
+        }
     }
-
 }
