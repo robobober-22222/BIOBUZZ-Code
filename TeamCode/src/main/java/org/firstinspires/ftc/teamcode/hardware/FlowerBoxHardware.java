@@ -33,10 +33,12 @@ public class FlowerBoxHardware {
 
         flowerBox.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flowerBox.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        flowerBoxTip.setPosition(0);
     }
 
     // ====== Move Slider to Position ======
-    public void slide(double targetTicks, double sliderPower) {
+    public void slide(double targetTicks, double sliderPower) {// target ticks found was about 2300 but need to double check
         // TODO: add max position
         sliderPower = Math.abs(sliderPower); // sliderPower is a magnitude, not a direction. This protects against value errors leading to potential hardware damage.
         if (!opMode.opModeIsActive()){ // exit the method if opMode is inactive
