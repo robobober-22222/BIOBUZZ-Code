@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 
-@Disabled()
+@TeleOp(name = "TeleOp Intake")
 public class TeleOpIntake extends LinearOpMode {
 
     IntakeHardware robot;
