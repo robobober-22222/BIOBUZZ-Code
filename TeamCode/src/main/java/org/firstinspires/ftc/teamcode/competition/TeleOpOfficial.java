@@ -54,15 +54,9 @@ public class TeleOpOfficial extends LinearOpMode{
             double sliderPower = gamepad2.right_stick_y;
 
             // ------ FlowerBox Servo ------
-            if(gamepad2.a){
-                if (flowerServo){
-                    flowerBox.servoTurn(0.09); flowerServo = false;
-                } else{
-                    flowerBox.servoTurn(0); flowerServo = true;
-                }
-            }
+
             // ------ Pollen Retrieval ------
-            if(gamepad2.b){
+            if(gamepad2.bWasPressed()){
                 if (intakeRetriever) {
                     intake.upPollenRetrieval(); intakeRetriever = false;
                 } else {
@@ -70,11 +64,20 @@ public class TeleOpOfficial extends LinearOpMode{
                 }
             }
             // ------ Separator ------
-            if(gamepad2.x){
+            if(gamepad2.xWasPressed()){
                 if (intakeSeparator){
                     intake.openServoSeparator(); intakeSeparator = false;
                 } else {
                     intake.closeServoSeparator(); intakeSeparator = true;
+                }
+            }
+
+
+            if(gamepad2.aWasPressed()){
+                if (flowerServo){
+                    flowerBox.servoTurn(0.09); flowerServo = false;
+                } else{
+                    flowerBox.servoTurn(0); flowerServo = true;
                 }
             }
 
@@ -90,7 +93,7 @@ public class TeleOpOfficial extends LinearOpMode{
             robot.setDrivePower(leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive);
 
 
-            intake.intakeStart(intakeRotate*0.6);
+            intake.intakeStart(intakeRotate);
             flowerBox.setSlidePower(sliderPower);
         }
         robot.setDrivePower(0,0,0,0);

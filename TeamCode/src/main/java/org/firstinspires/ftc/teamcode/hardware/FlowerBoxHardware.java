@@ -34,7 +34,7 @@ public class FlowerBoxHardware {
         flowerBox.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flowerBox.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        flowerBoxTip.setPosition(0);
+        flowerBoxTip.setPosition(0.09);
     }
 
     // ====== Move Slider to Position ======
