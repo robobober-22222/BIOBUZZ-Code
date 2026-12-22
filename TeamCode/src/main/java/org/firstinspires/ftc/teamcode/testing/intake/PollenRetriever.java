@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 @TeleOp(name = "Pollen Retriever")
 public class PollenRetriever extends LinearOpMode {
     IntakeHardware robot;
+
     @Override
     public void runOpMode() {
         // ======== SERVO SETUP ========
@@ -18,12 +19,11 @@ public class PollenRetriever extends LinearOpMode {
         robot = new IntakeHardware(this);
         robot.intakeInitialize();
         while (opModeIsActive()) {
-            if (gamepad1.a){
+            if (gamepad1.a) {
                 robot.upPollenRetrieval();
+            } else if (gamepad1.b) {
+                robot.downPollenRetrieval();
             }
-            else if (gamepad1.b) {
-               robot.downPollenRetrieval();
-            }
-
+        }
     }
 }
