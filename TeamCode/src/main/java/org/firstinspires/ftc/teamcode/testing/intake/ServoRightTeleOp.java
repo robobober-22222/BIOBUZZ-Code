@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name = "Servo Right Teleop")
-public class ServoRightTeleop extends LinearOpMode {
+public class ServoRightTeleOp extends LinearOpMode {
 
     Servo IntakeServoRight;
     double position = 0;

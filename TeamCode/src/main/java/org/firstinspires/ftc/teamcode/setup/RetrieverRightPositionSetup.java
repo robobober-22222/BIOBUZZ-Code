@@ -1,18 +1,18 @@
-package org.firstinspires.ftc.teamcode.testing.servo;
+package org.firstinspires.ftc.teamcode.setup;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "Servo Position Test")
-public class servoPositionTest extends LinearOpMode {
-    private Servo testServo;
+@TeleOp(name = "Retriever Right Setup", group = "Setup")
+public class RetrieverRightPositionSetup extends LinearOpMode {
+    private Servo servo;
     double servoPos = 0;
 
     public void runOpMode() {
-        testServo = hardwareMap.servo.get("flowerBoxTip");
-        testServo.setPosition(0);
-        testServo.setDirection(Servo.Direction.FORWARD);
+        servo = hardwareMap.servo.get("IntakeServoRight");
+        servo.setPosition(0);
+        
         telemetry.addLine("Ready");
         telemetry.update();
 
@@ -38,11 +38,11 @@ public class servoPositionTest extends LinearOpMode {
                 servoPos -= 0.01;
             }
 
-            testServo.setPosition(servoPos);
+            servo.setPosition(servoPos);
 
             // ====== TELEMETRY ======
             telemetry.addLine("D-pad up/down = 1/0, y/b = +/-0.1, x/a = +/-0.01");
-            telemetry.addData("Position", testServo.getPosition());
+            telemetry.addData("Position", servo.getPosition());
             telemetry.update();
         }
     }
