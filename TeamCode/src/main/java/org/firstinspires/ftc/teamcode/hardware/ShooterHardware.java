@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class ShooterHardware {
-    private DcMotor flywheel;
+    public DcMotor flywheel;
     private DcMotor transfer;
-    private Servo blocker;
+    private Servo shooterGate;
     private LinearOpMode opMode;
 
     // ======== CONSTANTS ========
@@ -23,7 +23,7 @@ public class ShooterHardware {
     }
     public void initialize() {
         // ------ Hardware ------
-        blocker = opMode.hardwareMap.get(Servo.class, "Blocker"); // TODO: Add to config
+        shooterGate = opMode.hardwareMap.get(Servo.class, "shooterGate"); // TODO: Add to config
         transfer = opMode.hardwareMap.get(DcMotor.class,"Transfer"); // TODO: Add to config
         flywheel = opMode.hardwareMap.get(DcMotor.class,"Flywheel"); // TODO: Add to config
 
@@ -45,10 +45,10 @@ public class ShooterHardware {
     }
     // ======== BLOCKER ========
     public void closeShooterGate() {
-        blocker.setPosition(BLOCKER_CLOSED);
+        shooterGate.setPosition(BLOCKER_CLOSED);
     }
     public void openShooterGate() {
-        blocker.setPosition(BLOCKER_OPEN);
+        shooterGate.setPosition(BLOCKER_OPEN);
     }
 
     // ======== TRANSFER ========
