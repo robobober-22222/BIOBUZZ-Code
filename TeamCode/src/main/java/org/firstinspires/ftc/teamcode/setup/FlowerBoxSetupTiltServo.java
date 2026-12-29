@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "Flower Box Tip Setup", group = "Setup")
-public class FlowerBoxTipPositionSetup extends LinearOpMode {
+@TeleOp(name = "FlowerBox Setup TiltServo", group = "Setup")
+public class FlowerBoxSetupTiltServo extends LinearOpMode {
     private Servo servo;
     double servoPos = 0;
 
@@ -41,7 +41,7 @@ public class FlowerBoxTipPositionSetup extends LinearOpMode {
             servo.setPosition(servoPos);
 
             // ====== TELEMETRY ======
-            telemetry.addLine("D-pad up/down = 1/0, y/b = +/-0.1, x/a = +/-0.01");
+            telemetry.addLine("D-pad up/down = 1/0, y/a = +/-0.1, b/x = +/-0.01");
             telemetry.addData("Position", servo.getPosition());
             telemetry.update();
         }

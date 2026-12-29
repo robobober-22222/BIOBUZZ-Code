@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.FlowerBoxHardware;
 
-@TeleOp(name = "TeleOp Touch Sensor Test")
-public class TouchSensorSetup extends LinearOpMode {
+@TeleOp(name = "FlowerBox Setup TouchSensor", group = "Setup")
+public class FlowerBoxSetupTouchSensor extends LinearOpMode {
     FlowerBoxHardware robot;
 
     @Override
