@@ -7,11 +7,16 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class ShooterHardware {
     private DcMotor flywheel;
+    private DcMotor transfer;
     private Servo blocker;
     private LinearOpMode opMode;
+
+    // ======== CONSTANTS ========
+    // TODO: Set these later
     private final double SHOOTER_SPEED_FACTOR = 1;
-    private final double BLOCKER_OPEN = 1; // TODO: Set this later
-    private final double BLOCKER_CLOSED = 0; // TODO: Set this later
+    private final double TRANSFER_SPEED_FACTOR = 1;
+    private final double BLOCKER_OPEN = 1;
+    private final double BLOCKER_CLOSED = 0;
 
     public ShooterHardware(LinearOpMode opMode) {
         this.opMode = opMode;
@@ -19,17 +24,40 @@ public class ShooterHardware {
     public void initialize() {
         // ------ Hardware ------
         blocker = opMode.hardwareMap.get(Servo.class, "Blocker"); // TODO: Add to config
-        flywheel = opMode.hardwareMap.get(DcMotor.class,"Shooter"); // TODO: Add to config
+        transfer = opMode.hardwareMap.get(DcMotor.class,"Transfer"); // TODO: Add to config
+        flywheel = opMode.hardwareMap.get(DcMotor.class,"Flywheel"); // TODO: Add to config
+
+        transfer.setDirection(DcMotorSimple.Direction.FORWARD);
+        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
     // ======== FLYWHEEL ========
-    public void activateShooter() { flywheel.setPower(SHOOTER_SPEED_FACTOR); }
-    public void deactivateShooter() { flywheel.setPower(0); }
-    public void setShooter(double targetPower) { flywheel.setPower(targetPower); }
-
+    public void activateShooter() {
+        flywheel.setPower(SHOOTER_SPEED_FACTOR);
+    }
+    public void deactivateShooter() {
+        flywheel.setPower(0);
+    }
+    public void setShooterPower(double targetPower) {
+        flywheel.setPower(targetPower);
+    }
     // ======== BLOCKER ========
-    public void closeBlocker() { blocker.setPosition(BLOCKER_CLOSED); }
-    public void openBlocker() { blocker.setPosition(BLOCKER_OPEN); }
+    public void closeShooterGate() {
+        blocker.setPosition(BLOCKER_CLOSED);
+    }
+    public void openShooterGate() {
+        blocker.setPosition(BLOCKER_OPEN);
+    }
+
+    // ======== TRANSFER ========
+    // NOTE: In future versions the codebase for this system might be moved to IntakeHardware.java,
+    // as it is likely that it will be physically merged with the intake rollers.
+    public void activateTransfer() {
+        transfer.setPower(TRANSFER_SPEED_FACTOR);
+    }
+    public void deactivateTransfer() {
+        transfer.setPower(TRANSFER_SPEED_FACTOR);
+    }
 }
