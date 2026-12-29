@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.DrivetrainHardware;
 
 @Autonomous(name = "Auto Rotate Left Drivetrain")
-public class AutoRotateLeftDrivetrain extends LinearOpMode {
+public class AutoRotateDrivetrainTest extends LinearOpMode {
     DrivetrainHardware robot; // We here introduce a variable robot and connect it to our hardware class
     // Now we can use all the variables that we added in our drivetrain hardware
 
@@ -16,11 +16,17 @@ public class AutoRotateLeftDrivetrain extends LinearOpMode {
         robot = new DrivetrainHardware(this);
         robot.initialize();
 
+        while(opModeInInit()){
+            telemetry.addLine("In this code the robot will first rotate left then right");
+            telemetry.update();
+        }
+
         waitForStart();
 
         // ====== Auto Path ======
         if (opModeIsActive()) {
-            robot.driveRotate(-90,0.3);
+            robot.driveRotate(-90,0.3 );
+            robot.driveRotate(90,0.3);
         }
     }
 }
