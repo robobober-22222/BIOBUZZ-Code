@@ -22,7 +22,7 @@ public class PollenRetriever_WheelIntake extends LinearOpMode {
                     robot.downPollenRetrieval(); intakeRetriever = true;
                 }
             }
-                        double intakeRotate = -gamepad1.left_stick_y;
+            double intakeRotate = -gamepad1.left_stick_y;
             robot.intakeStart(intakeRotate);
         }
     }
