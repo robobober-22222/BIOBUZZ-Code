@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class ShooterHardware {
     public DcMotor flywheel;
-    private DcMotor transfer;
-    private Servo shooterGate;
+    public DcMotor transfer;
+    public Servo shooterGate;
     private LinearOpMode opMode;
 
     // ======== CONSTANTS ========

@@ -4,11 +4,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.ShooterHardware;
 
-@Autonomous(name = "Shooter Flywheel Test Auto Test", group = "testing")
+@Autonomous(name = "Shooter Flywheel Auto Test", group = "testing")
 public class ShooterFlywheelAutoTest extends LinearOpMode {
     ShooterHardware shooter;
-    boolean shooterIsActive = true;
-    double power = 0;
+    double timer = 10; // 10 seconds, 10000ms
 
     public void runOpMode() {
         // Connect and prepare the hardware
@@ -17,37 +16,18 @@ public class ShooterFlywheelAutoTest extends LinearOpMode {
 
         waitForStart();
 
-        while (opModeIsActive()) {
-            // ------ Toggle Shooter ------
-            if (gamepad1.xWasPressed()) {
-                shooterIsActive = !shooterIsActive;
+        if (opModeIsActive()) {
+            shooter.activateShooter();
+            while (timer >= 0) {
+                sleep(1000);
+                timer -= 1;
+                telemetry.addData("Seconds until break", timer);
+                telemetry.addData("Flywheel power", shooter.flywheel.getPower());
+                telemetry.update();
             }
-            // ------ Speed Selection ------
-            if (gamepad1.yWasPressed()) {
-                power += 0.1;
-            }
-            if (gamepad1.aWasPressed()) {
-                power -= 0.1;
-            }
-            if (gamepad1.dpad_up) {
-                power += 0.01;
-            }
-            if (gamepad1.dpad_down) {
-                power -= 0.01;
-            }
-            // ------ Rotate Flywheel ------
-            if (shooterIsActive) {
-                shooter.flywheel.setPower(power);
-            } else {
-                shooter.flywheel.setPower(0);
-            }
+            shooter.deactivateShooter();
 
-            // ====== TELEMETRY ======
-            telemetry.addLine("x = toggle flywheel (when the flywheel is disabled the power can be changed but will not be applied to the flywheel.");
-            telemetry.addLine("y/a = +-0.1");
-            telemetry.addLine("dpad up/down = +-0.01");
-            telemetry.addData("Flywheel is Enabled", shooterIsActive);
-            telemetry.addData("Power", power);
+            telemetry.addLine("Finished.");
             telemetry.update();
         }
     }
