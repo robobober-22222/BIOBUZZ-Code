@@ -13,6 +13,7 @@ public class PollenRetrieverAuto extends LinearOpMode {
         robot.intakeInitialize();
         waitForStart();
         robot.upPollenRetrieval();
+        sleep(3000);
         robot.downPollenRetrieval();
     }
 }

@@ -1,13 +1,12 @@
 package org.firstinspires.ftc.teamcode.testing.intake;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.IntakeHardware;
 
-@TeleOp(name = "TeleOp Intake")
-public class TeleOpIntake extends LinearOpMode {
+@TeleOp(name = "Wheel Intake TeleOp")
+public class WheelIntakeTeleOp extends LinearOpMode {
 
     IntakeHardware robot;
 

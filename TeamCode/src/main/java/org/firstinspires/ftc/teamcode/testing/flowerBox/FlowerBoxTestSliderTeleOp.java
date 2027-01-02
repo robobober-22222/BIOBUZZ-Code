@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.setup;
+package org.firstinspires.ftc.teamcode.testing.flowerBox;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.hardware.FlowerBoxHardware;
-
-@TeleOp(name = "TeleOp Flower Box First Test")
-public class FlowerBoxSliderSetup extends LinearOpMode {
+//TODO: Set right positions
+@TeleOp(name = "FlowerBox Test Slider TeleOp")
+public class FlowerBoxTestSliderTeleOp extends LinearOpMode {
     FlowerBoxHardware robot;
 
     @Override
@@ -16,10 +16,14 @@ public class FlowerBoxSliderSetup extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            if (gamepad1.yWasPressed()) {
-                robot.resetFlower();
+            // ------ Slider Movement ------
+            if (gamepad1.aWasPressed()) {
+                robot.slide(0,0.4);
+                robot.flowerEncoder();
             }
-
+            if (gamepad1.bWasPressed()) {
+                robot.slide(680.4,0.4);
+            }
             double sliderPower = -gamepad1.left_stick_y;
             robot.setSlidePower(sliderPower);
             idle();

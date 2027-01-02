@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "Servo Right Teleop")
-public class ServoFlowerBoxTestTeleOp extends LinearOpMode {
+@TeleOp(name = "FlowerBox Test Tilt TeleOp")
+public class FlowerBoxTestTiltTeleOp extends LinearOpMode {
 
     Servo flowerBoxTip;
     double position = 0;

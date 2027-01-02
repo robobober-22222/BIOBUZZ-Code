@@ -16,11 +16,9 @@ public class WheelIntake_Separator extends LinearOpMode {
         while (opModeIsActive()) {
             if (gamepad2.x) {
                 if (intakeSeparator) {
-                    robot.closeServoSeparator();
-                    intakeSeparator = false;
+                    robot.closeServoSeparator(); intakeSeparator = false;
                 } else {
-                    robot.openServoSeparator();
-                    intakeSeparator = true;
+                    robot.openServoSeparator(); intakeSeparator = true;
                 }
             }
             double intakeRotate = -gamepad1.left_stick_y;
